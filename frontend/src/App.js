@@ -297,11 +297,12 @@ const Assessment = ({ onComplete }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
-        <Card className="w-full max-w-md mx-4">
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300 flex items-center justify-center">
+        <ThemeToggle />
+        <Card className="w-full max-w-md mx-4 bg-white dark:bg-slate-800">
           <CardContent className="text-center py-8">
             <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-teal-600 mx-auto mb-4"></div>
-            <p className="text-lg text-slate-600">Sedang menganalisis hasil Anda...</p>
+            <p className="text-lg text-slate-600 dark:text-slate-300">Sedang menganalisis hasil Anda...</p>
           </CardContent>
         </Card>
       </div>
@@ -310,7 +311,8 @@ const Assessment = ({ onComplete }) => {
 
   if (questions.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300 flex items-center justify-center">
+        <ThemeToggle />
         <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-teal-600"></div>
       </div>
     );
