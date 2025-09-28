@@ -260,15 +260,16 @@ const Assessment = ({ onComplete }) => {
 
   if (showNameInput) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
-        <Card className="w-full max-w-md mx-4">
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300 flex items-center justify-center">
+        <ThemeToggle />
+        <Card className="w-full max-w-md mx-4 bg-white dark:bg-slate-800 border-0 shadow-lg">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold text-slate-800">Selamat Datang!</CardTitle>
-            <CardDescription>Masukkan nama Anda untuk memulai asesmen</CardDescription>
+            <CardTitle className="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-100">Selamat Datang!</CardTitle>
+            <CardDescription className="text-slate-600 dark:text-slate-400">Masukkan nama Anda untuk memulai asesmen</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Nama Lengkap</Label>
+              <Label htmlFor="name" className="text-slate-700 dark:text-slate-300">Nama Lengkap</Label>
               <Input
                 id="name"
                 type="text"
@@ -277,11 +278,12 @@ const Assessment = ({ onComplete }) => {
                 onChange={(e) => setName(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleNameSubmit()}
                 data-testid="name-input"
+                className="dark:bg-slate-700 dark:border-slate-600 dark:text-slate-100"
               />
             </div>
             <Button 
               onClick={handleNameSubmit}
-              className="w-full bg-teal-600 hover:bg-teal-700"
+              className="w-full bg-teal-600 hover:bg-teal-700 dark:bg-teal-700 dark:hover:bg-teal-600"
               disabled={!name.trim()}
               data-testid="submit-name-btn"
             >
