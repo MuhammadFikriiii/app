@@ -53,6 +53,23 @@ const useTheme = () => {
   return context;
 };
 
+// Theme Toggle Component
+const ThemeToggle = () => {
+  const { isDarkMode, toggleTheme } = useTheme();
+
+  return (
+    <div className="fixed top-4 right-4 z-50 flex items-center space-x-2">
+      <span className="text-sm text-slate-600 dark:text-slate-400">🌙</span>
+      <Switch
+        checked={isDarkMode}
+        onCheckedChange={toggleTheme}
+        data-testid="theme-toggle"
+      />
+      <span className="text-sm text-slate-600 dark:text-slate-400">🌞</span>
+    </div>
+  );
+};
+
 // Landing Page Component
 const LandingPage = ({ onStartAssessment }) => {
   return (
