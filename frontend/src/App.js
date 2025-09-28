@@ -107,51 +107,51 @@ const LandingPage = ({ onStartAssessment }) => {
             </CardContent>
           </Card>
 
-          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+          <Card className="text-center p-4 md:p-6 border-0 shadow-md bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📋</span>
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-xl md:text-2xl">📋</span>
               </div>
-              <CardTitle className="text-lg font-semibold text-slate-700">Conscientiousness</CardTitle>
+              <CardTitle className="text-base md:text-lg font-semibold text-slate-700 dark:text-slate-200">Conscientiousness</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-600">Ketelitian dan kedisiplinan</p>
+              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">Ketelitian dan kedisiplinan</p>
             </CardContent>
           </Card>
 
-          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+          <Card className="text-center p-4 md:p-6 border-0 shadow-md bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🎪</span>
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-xl md:text-2xl">🎪</span>
               </div>
-              <CardTitle className="text-lg font-semibold text-slate-700">Extraversion</CardTitle>
+              <CardTitle className="text-base md:text-lg font-semibold text-slate-700 dark:text-slate-200">Extraversion</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-600">Tingkat sosiabilitas dan energi</p>
+              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">Tingkat sosiabilitas dan energi</p>
             </CardContent>
           </Card>
 
-          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+          <Card className="text-center p-4 md:p-6 border-0 shadow-md bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🤝</span>
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-pink-100 dark:bg-pink-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-xl md:text-2xl">🤝</span>
               </div>
-              <CardTitle className="text-lg font-semibold text-slate-700">Agreeableness</CardTitle>
+              <CardTitle className="text-base md:text-lg font-semibold text-slate-700 dark:text-slate-200">Agreeableness</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-600">Kerjasama dan kepercayaan</p>
+              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">Kerjasama dan kepercayaan</p>
             </CardContent>
           </Card>
 
-          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+          <Card className="text-center p-4 md:p-6 border-0 shadow-md bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">😌</span>
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-xl md:text-2xl">😌</span>
               </div>
-              <CardTitle className="text-lg font-semibold text-slate-700">Neuroticism</CardTitle>
+              <CardTitle className="text-base md:text-lg font-semibold text-slate-700 dark:text-slate-200">Neuroticism</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-600">Stabilitas emosional</p>
+              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">Stabilitas emosional</p>
             </CardContent>
           </Card>
         </div>
