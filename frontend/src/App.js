@@ -322,36 +322,41 @@ const Assessment = ({ onComplete }) => {
   const question = questions[currentQuestion];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-4">
-      <div className="container mx-auto max-w-3xl pt-8">
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-semibold text-slate-700">Halo, {name}!</h2>
-            <span className="text-sm text-slate-600" data-testid="question-counter">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300 p-4">
+      <ThemeToggle />
+      <div className="container mx-auto max-w-4xl pt-8">
+        <div className="mb-6 md:mb-8">
+          <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-4 space-y-2 md:space-y-0">
+            <h2 className="text-lg md:text-xl font-semibold text-slate-700 dark:text-slate-200">Halo, {name}!</h2>
+            <span className="text-sm text-slate-600 dark:text-slate-400" data-testid="question-counter">
               {currentQuestion + 1} dari {questions.length}
             </span>
           </div>
           <Progress value={progress} className="h-2 mb-2" />
-          <p className="text-sm text-slate-600 text-center">{Math.round(progress)}% selesai</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400 text-center">{Math.round(progress)}% selesai</p>
         </div>
 
-        <Card className="mb-8 border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-xl text-slate-800" data-testid="question-text">
+        <Card className="mb-8 border-0 shadow-lg bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm">
+          <CardHeader className="px-4 md:px-6">
+            <CardTitle className="text-lg md:text-xl text-slate-800 dark:text-slate-100" data-testid="question-text">
               {question.text}
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-3 px-4 md:px-6">
             {Object.entries(question.options).map(([key, value]) => (
               <Button
                 key={key}
                 variant="outline"
-                className="w-full text-left p-4 h-auto justify-start bg-white hover:bg-teal-50 border-slate-200 hover:border-teal-300 transition-all duration-200"
+                className={`w-full text-left p-3 md:p-4 h-auto justify-start transition-all duration-200 ${
+                  selectedOption === key 
+                    ? 'bg-teal-100 dark:bg-teal-900/50 border-teal-400 dark:border-teal-500'
+                    : 'bg-white dark:bg-slate-700 hover:bg-teal-50 dark:hover:bg-slate-600 border-slate-200 dark:border-slate-600 hover:border-teal-300 dark:hover:border-teal-400'
+                }`}
                 onClick={() => handleAnswerSelect(key)}
                 data-testid={`option-${key}`}
               >
-                <span className="font-semibold text-teal-600 mr-3">{key}.</span>
-                <span className="text-slate-700">{value}</span>
+                <span className="font-semibold text-teal-600 dark:text-teal-400 mr-2 md:mr-3 min-w-[1.5rem]">{key}.</span>
+                <span className="text-slate-700 dark:text-slate-200 text-sm md:text-base leading-relaxed">{value}</span>
               </Button>
             ))}
           </CardContent>
