@@ -217,6 +217,8 @@ const Assessment = ({ onComplete }) => {
   };
 
   const handleAnswerSelect = (option) => {
+    setSelectedOption(option);
+    
     const newResponses = [...responses];
     const existingIndex = newResponses.findIndex(r => r.question_id === questions[currentQuestion].id);
     
@@ -234,6 +236,7 @@ const Assessment = ({ onComplete }) => {
     if (currentQuestion < questions.length - 1) {
       setTimeout(() => {
         setCurrentQuestion(currentQuestion + 1);
+        setSelectedOption(''); // Reset selection for next question
       }, 300);
     } else {
       submitAssessment(newResponses);
