@@ -95,15 +95,15 @@ const LandingPage = ({ onStartAssessment }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
-          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+          <Card className="text-center p-4 md:p-6 border-0 shadow-md bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
             <CardHeader className="pb-2">
-              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🎯</span>
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-emerald-100 dark:bg-emerald-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-xl md:text-2xl">🎯</span>
               </div>
-              <CardTitle className="text-lg font-semibold text-slate-700">Openness</CardTitle>
+              <CardTitle className="text-base md:text-lg font-semibold text-slate-700 dark:text-slate-200">Openness</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-slate-600">Keterbukaan terhadap pengalaman baru</p>
+              <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">Keterbukaan terhadap pengalaman baru</p>
             </CardContent>
           </Card>
 
