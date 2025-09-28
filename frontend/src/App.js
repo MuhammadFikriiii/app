@@ -373,31 +373,36 @@ const Results = ({ result, onRestart }) => {
       name: 'Keterbukaan (Openness)',
       value: result.openness,
       description: 'Seberapa terbuka Anda terhadap pengalaman baru, ide-ide kreatif, dan hal-hal tidak biasa.',
-      color: 'bg-emerald-500'
+      color: 'bg-emerald-500',
+      shortName: 'Openness'
     },
     {
       name: 'Kehati-hatian (Conscientiousness)', 
       value: result.conscientiousness,
       description: 'Seberapa terorganisir, bertanggung jawab, dan dapat diandalkan Anda.',
-      color: 'bg-blue-500'
+      color: 'bg-blue-500',
+      shortName: 'Conscientiousness'
     },
     {
       name: 'Ekstraversi (Extraversion)',
       value: result.extraversion,
       description: 'Seberapa energik, antusias, dan mudah bergaul Anda dalam situasi sosial.',
-      color: 'bg-orange-500'
+      color: 'bg-orange-500',
+      shortName: 'Extraversion'
     },
     {
       name: 'Keramahan (Agreeableness)',
       value: result.agreeableness,
       description: 'Seberapa kooperatif, percaya, dan peduli Anda terhadap orang lain.',
-      color: 'bg-pink-500'
+      color: 'bg-pink-500',
+      shortName: 'Agreeableness'
     },
     {
       name: 'Neurotisisme (Neuroticism)',
       value: result.neuroticism,
       description: 'Seberapa stabil emosi Anda dan bagaimana Anda mengatasi stress.',
-      color: 'bg-red-500'
+      color: 'bg-red-500',
+      shortName: 'Neuroticism'
     }
   ];
 
