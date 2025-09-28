@@ -73,7 +73,8 @@ const ThemeToggle = () => {
 // Landing Page Component
 const LandingPage = ({ onStartAssessment }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300">
+      <ThemeToggle />
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-16">
           <h1 className="text-6xl font-bold text-slate-800 mb-6 font-playfair">
