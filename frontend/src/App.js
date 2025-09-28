@@ -515,17 +515,41 @@ const Results = ({ result, onRestart }) => {
           ))}
         </div>
 
-        <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm mb-8">
+        <Card className="border-0 shadow-lg bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm mb-8">
           <CardHeader>
-            <CardTitle className="text-xl text-slate-800">Ringkasan Kepribadian Anda</CardTitle>
+            <CardTitle className="text-lg md:text-xl text-slate-800 dark:text-slate-100">Saran Pengembangan Diri</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-slate-700 leading-relaxed">
-              Berdasarkan hasil asesmen, Anda memiliki profil kepribadian yang unik. 
-              Setiap trait kepribadian memiliki kelebihan dan karakteristik tersendiri. 
-              Hasil ini dapat membantu Anda memahami diri sendiri dengan lebih baik dan 
-              mengoptimalkan potensi yang Anda miliki dalam berbagai aspek kehidupan.
-            </p>
+            <div className="grid md:grid-cols-2 gap-4 text-sm md:text-base">
+              <div>
+                <h4 className="font-semibold text-slate-700 dark:text-slate-200 mb-2">Kekuatan Utama:</h4>
+                <ul className="space-y-1 text-slate-600 dark:text-slate-400">
+                  {traits.filter(trait => trait.value >= 60).map((trait, index) => (
+                    <li key={index} className="flex items-center">
+                      <span className="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span>
+                      {trait.shortName} ({trait.value}%)
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-slate-700 dark:text-slate-200 mb-2">Area Pengembangan:</h4>
+                <ul className="space-y-1 text-slate-600 dark:text-slate-400">
+                  {traits.filter(trait => trait.value < 60).map((trait, index) => (
+                    <li key={index} className="flex items-center">
+                      <span className="w-2 h-2 bg-amber-500 rounded-full mr-2"></span>
+                      {trait.shortName} ({trait.value}%)
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="mt-6 p-4 bg-slate-50 dark:bg-slate-700 rounded-lg">
+              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+                💡 <strong>Tip:</strong> Hasil ini dapat membantu Anda memahami diri sendiri dengan lebih baik. 
+                Fokus pada pengembangan area yang skornya lebih rendah sambil mempertahankan kekuatan yang sudah Anda miliki.
+              </p>
+            </div>
           </CardContent>
         </Card>
 
@@ -533,7 +557,7 @@ const Results = ({ result, onRestart }) => {
           <Button 
             onClick={onRestart}
             size="lg"
-            className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-full"
+            className="bg-teal-600 hover:bg-teal-700 dark:bg-teal-700 dark:hover:bg-teal-600 text-white px-6 md:px-8 py-3 rounded-full text-sm md:text-base"
             data-testid="restart-assessment-btn"
           >
             Ambil Asesmen Lagi
