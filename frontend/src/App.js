@@ -16,16 +16,14 @@ const API = `${BACKEND_URL}/api`;
 const ThemeContext = createContext();
 
 const ThemeProvider = ({ children }) => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    // Initialize from localStorage on first load
     const savedTheme = localStorage.getItem('darkMode');
-    if (savedTheme) {
-      setIsDarkMode(JSON.parse(savedTheme));
-    }
-  }, []);
+    return savedTheme ? JSON.parse(savedTheme) : false;
+  });
 
   useEffect(() => {
+    // Apply theme immediately on load and when it changes
     localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
