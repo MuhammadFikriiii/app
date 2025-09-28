@@ -455,17 +455,41 @@ const Results = ({ result, onRestart }) => {
   const personality = getOverallPersonality();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-4">
-      <div className="container mx-auto max-w-4xl pt-8">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-colors duration-300 p-4">
+      <ThemeToggle />
+      <div className="container mx-auto max-w-5xl pt-8">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-slate-800 mb-4" data-testid="results-title">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4 font-playfair" data-testid="results-title">
             Hasil Asesmen Kepribadian
           </h1>
-          <p className="text-xl text-slate-600">Halo, {result.name}!</p>
-          <p className="text-slate-600 mt-2">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300">Halo, {result.name}!</p>
+          <p className="text-slate-600 dark:text-slate-400 mt-2 px-4">
             Berikut adalah profil kepribadian Anda berdasarkan Big Five Personality Traits
           </p>
         </div>
+
+        {/* Overall Personality Summary */}
+        <Card className="mb-8 border-0 shadow-xl bg-gradient-to-r from-teal-500 to-emerald-500 dark:from-teal-600 dark:to-emerald-600 text-white">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl md:text-3xl font-bold mb-2">{personality.type}</CardTitle>
+            <div className="flex justify-center items-center space-x-4 text-teal-100">
+              <div className="text-center">
+                <div className="text-3xl font-bold">{personality.averageScore}%</div>
+                <div className="text-sm">Skor Rata-rata</div>
+              </div>
+              <div className="w-px h-12 bg-teal-300"></div>
+              <div className="text-center">
+                <div className="text-lg font-semibold">{personality.dominantTrait}</div>
+                <div className="text-sm">Trait Dominan</div>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="text-center">
+            <p className="text-teal-50 leading-relaxed text-sm md:text-base px-4">
+              {personality.description}
+            </p>
+          </CardContent>
+        </Card>
 
         <div className="grid gap-6 mb-8">
           {traits.map((trait, index) => (
