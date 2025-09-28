@@ -588,19 +588,21 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={
-            <>
-              {currentView === 'landing' && <LandingPage onStartAssessment={handleStartAssessment} />}
-              {currentView === 'assessment' && <Assessment onComplete={handleAssessmentComplete} />}
-              {currentView === 'results' && <Results result={assessmentResult} onRestart={handleRestart} />}
-            </>
-          } />
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <div className="App">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={
+              <>
+                {currentView === 'landing' && <LandingPage onStartAssessment={handleStartAssessment} />}
+                {currentView === 'assessment' && <Assessment onComplete={handleAssessmentComplete} />}
+                {currentView === 'results' && <Results result={assessmentResult} onRestart={handleRestart} />}
+              </>
+            } />
+          </Routes>
+        </BrowserRouter>
+      </div>
+    </ThemeProvider>
   );
 }
 
