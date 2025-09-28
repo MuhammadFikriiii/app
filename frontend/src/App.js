@@ -491,25 +491,25 @@ const Results = ({ result, onRestart }) => {
           </CardContent>
         </Card>
 
-        <div className="grid gap-6 mb-8">
+        <div className="grid gap-4 md:gap-6 mb-8">
           {traits.map((trait, index) => (
-            <Card key={index} className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-              <CardHeader>
-                <div className="flex justify-between items-center">
-                  <CardTitle className="text-lg text-slate-800">{trait.name}</CardTitle>
-                  <div className="text-right">
-                    <div className="text-2xl font-bold text-slate-800" data-testid={`trait-score-${index}`}>
+            <Card key={index} className="border-0 shadow-lg bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm">
+              <CardHeader className="pb-3">
+                <div className="flex flex-col md:flex-row md:justify-between md:items-center">
+                  <CardTitle className="text-base md:text-lg text-slate-800 dark:text-slate-100 mb-2 md:mb-0">{trait.name}</CardTitle>
+                  <div className="text-left md:text-right">
+                    <div className="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-100" data-testid={`trait-score-${index}`}>
                       {trait.value}%
                     </div>
-                    <div className="text-sm text-slate-600">
+                    <div className="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                       {getInterpretation(trait.value)}
                     </div>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
-                <Progress value={trait.value} className="h-3 mb-3" />
-                <p className="text-slate-600 text-sm">{trait.description}</p>
+                <Progress value={trait.value} className="h-2 md:h-3 mb-3" />
+                <p className="text-slate-600 dark:text-slate-400 text-xs md:text-sm leading-relaxed">{trait.description}</p>
               </CardContent>
             </Card>
           ))}
