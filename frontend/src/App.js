@@ -1,50 +1,437 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import axios from 'axios';
+import './App.css';
+import { Button } from './components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
+import { Progress } from './components/ui/progress';
+import { Input } from './components/ui/input';
+import { Label } from './components/ui/label';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+// Landing Page Component
+const LandingPage = ({ onStartAssessment }) => {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-16">
+          <h1 className="text-6xl font-bold text-slate-800 mb-6 font-playfair">
+            Mental Insight
+          </h1>
+          <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Temukan kepribadian Anda melalui asesmen psikologi yang akurat berdasarkan Big Five Personality Traits. 
+            Dapatkan pemahaman mendalam tentang diri Anda dalam hitungan menit.
+          </p>
+          <Button 
+            onClick={onStartAssessment}
+            size="lg"
+            className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+            data-testid="start-assessment-btn"
+          >
+            Mulai Asesmen Gratis
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
+          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-2">
+              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🎯</span>
+              </div>
+              <CardTitle className="text-lg font-semibold text-slate-700">Openness</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">Keterbukaan terhadap pengalaman baru</p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-2">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">📋</span>
+              </div>
+              <CardTitle className="text-lg font-semibold text-slate-700">Conscientiousness</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">Ketelitian dan kedisiplinan</p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-2">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🎪</span>
+              </div>
+              <CardTitle className="text-lg font-semibold text-slate-700">Extraversion</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">Tingkat sosiabilitas dan energi</p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-2">
+              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🤝</span>
+              </div>
+              <CardTitle className="text-lg font-semibold text-slate-700">Agreeableness</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">Kerjasama dan kepercayaan</p>
+            </CardContent>
+          </Card>
+
+          <Card className="text-center p-6 border-0 shadow-md bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-2">
+              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">😌</span>
+              </div>
+              <CardTitle className="text-lg font-semibold text-slate-700">Neuroticism</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">Stabilitas emosional</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="text-center">
+          <h3 className="text-2xl font-bold text-slate-700 mb-6">Mengapa Memilih Mental Insight?</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl">⚡</span>
+              </div>
+              <h4 className="font-semibold text-lg text-slate-700 mb-2">Cepat & Akurat</h4>
+              <p className="text-slate-600">Hanya 12 pertanyaan untuk hasil yang mendalam</p>
+            </div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl">🔬</span>
+              </div>
+              <h4 className="font-semibold text-lg text-slate-700 mb-2">Berbasis Sains</h4>
+              <p className="text-slate-600">Menggunakan model Big Five yang tervalidasi</p>
+            </div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl">🎯</span>
+              </div>
+              <h4 className="font-semibold text-lg text-slate-700 mb-2">Personal</h4>
+              <p className="text-slate-600">Hasil yang disesuaikan dengan profil Anda</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
 
+// Assessment Component
+const Assessment = ({ onComplete }) => {
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [responses, setResponses] = useState([]);
+  const [name, setName] = useState('');
+  const [showNameInput, setShowNameInput] = useState(true);
+  const [loading, setLoading] = useState(false);
+
+  React.useEffect(() => {
+    fetchQuestions();
+  }, []);
+
+  const fetchQuestions = async () => {
+    try {
+      const response = await axios.get(`${API}/questions`);
+      setQuestions(response.data);
+    } catch (error) {
+      console.error('Error fetching questions:', error);
+    }
+  };
+
+  const handleNameSubmit = () => {
+    if (name.trim()) {
+      setShowNameInput(false);
+    }
+  };
+
+  const handleAnswerSelect = (option) => {
+    const newResponses = [...responses];
+    const existingIndex = newResponses.findIndex(r => r.question_id === questions[currentQuestion].id);
+    
+    if (existingIndex !== -1) {
+      newResponses[existingIndex].selected_option = option;
+    } else {
+      newResponses.push({
+        question_id: questions[currentQuestion].id,
+        selected_option: option
+      });
+    }
+    
+    setResponses(newResponses);
+
+    if (currentQuestion < questions.length - 1) {
+      setTimeout(() => {
+        setCurrentQuestion(currentQuestion + 1);
+      }, 300);
+    } else {
+      submitAssessment(newResponses);
+    }
+  };
+
+  const submitAssessment = async (finalResponses) => {
+    setLoading(true);
+    try {
+      const response = await axios.post(`${API}/submit-assessment`, {
+        name,
+        responses: finalResponses
+      });
+      onComplete(response.data);
+    } catch (error) {
+      console.error('Error submitting assessment:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (showNameInput) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
+        <Card className="w-full max-w-md mx-4">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold text-slate-800">Selamat Datang!</CardTitle>
+            <CardDescription>Masukkan nama Anda untuk memulai asesmen</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Nama Lengkap</Label>
+              <Input
+                id="name"
+                type="text"
+                placeholder="Masukkan nama Anda"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleNameSubmit()}
+                data-testid="name-input"
+              />
+            </div>
+            <Button 
+              onClick={handleNameSubmit}
+              className="w-full bg-teal-600 hover:bg-teal-700"
+              disabled={!name.trim()}
+              data-testid="submit-name-btn"
+            >
+              Mulai Asesmen
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
+        <Card className="w-full max-w-md mx-4">
+          <CardContent className="text-center py-8">
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-teal-600 mx-auto mb-4"></div>
+            <p className="text-lg text-slate-600">Sedang menganalisis hasil Anda...</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (questions.length === 0) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-teal-600"></div>
+      </div>
+    );
+  }
+
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  const question = questions[currentQuestion];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-4">
+      <div className="container mx-auto max-w-3xl pt-8">
+        <div className="mb-8">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-lg font-semibold text-slate-700">Halo, {name}!</h2>
+            <span className="text-sm text-slate-600" data-testid="question-counter">
+              {currentQuestion + 1} dari {questions.length}
+            </span>
+          </div>
+          <Progress value={progress} className="h-2 mb-2" />
+          <p className="text-sm text-slate-600 text-center">{Math.round(progress)}% selesai</p>
+        </div>
+
+        <Card className="mb-8 border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="text-xl text-slate-800" data-testid="question-text">
+              {question.text}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {Object.entries(question.options).map(([key, value]) => (
+              <Button
+                key={key}
+                variant="outline"
+                className="w-full text-left p-4 h-auto justify-start bg-white hover:bg-teal-50 border-slate-200 hover:border-teal-300 transition-all duration-200"
+                onClick={() => handleAnswerSelect(key)}
+                data-testid={`option-${key}`}
+              >
+                <span className="font-semibold text-teal-600 mr-3">{key}.</span>
+                <span className="text-slate-700">{value}</span>
+              </Button>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+// Results Component
+const Results = ({ result, onRestart }) => {
+  const traits = [
+    {
+      name: 'Keterbukaan (Openness)',
+      value: result.openness,
+      description: 'Seberapa terbuka Anda terhadap pengalaman baru, ide-ide kreatif, dan hal-hal tidak biasa.',
+      color: 'bg-emerald-500'
+    },
+    {
+      name: 'Kehati-hatian (Conscientiousness)', 
+      value: result.conscientiousness,
+      description: 'Seberapa terorganisir, bertanggung jawab, dan dapat diandalkan Anda.',
+      color: 'bg-blue-500'
+    },
+    {
+      name: 'Ekstraversi (Extraversion)',
+      value: result.extraversion,
+      description: 'Seberapa energik, antusias, dan mudah bergaul Anda dalam situasi sosial.',
+      color: 'bg-orange-500'
+    },
+    {
+      name: 'Keramahan (Agreeableness)',
+      value: result.agreeableness,
+      description: 'Seberapa kooperatif, percaya, dan peduli Anda terhadap orang lain.',
+      color: 'bg-pink-500'
+    },
+    {
+      name: 'Neurotisisme (Neuroticism)',
+      value: result.neuroticism,
+      description: 'Seberapa stabil emosi Anda dan bagaimana Anda mengatasi stress.',
+      color: 'bg-red-500'
+    }
+  ];
+
+  const getInterpretation = (value) => {
+    if (value >= 80) return 'Sangat Tinggi';
+    if (value >= 60) return 'Tinggi';
+    if (value >= 40) return 'Sedang';
+    if (value >= 20) return 'Rendah';
+    return 'Sangat Rendah';
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-4">
+      <div className="container mx-auto max-w-4xl pt-8">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-slate-800 mb-4" data-testid="results-title">
+            Hasil Asesmen Kepribadian
+          </h1>
+          <p className="text-xl text-slate-600">Halo, {result.name}!</p>
+          <p className="text-slate-600 mt-2">
+            Berikut adalah profil kepribadian Anda berdasarkan Big Five Personality Traits
+          </p>
+        </div>
+
+        <div className="grid gap-6 mb-8">
+          {traits.map((trait, index) => (
+            <Card key={index} className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle className="text-lg text-slate-800">{trait.name}</CardTitle>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-slate-800" data-testid={`trait-score-${index}`}>
+                      {trait.value}%
+                    </div>
+                    <div className="text-sm text-slate-600">
+                      {getInterpretation(trait.value)}
+                    </div>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <Progress value={trait.value} className="h-3 mb-3" />
+                <p className="text-slate-600 text-sm">{trait.description}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm mb-8">
+          <CardHeader>
+            <CardTitle className="text-xl text-slate-800">Ringkasan Kepribadian Anda</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-slate-700 leading-relaxed">
+              Berdasarkan hasil asesmen, Anda memiliki profil kepribadian yang unik. 
+              Setiap trait kepribadian memiliki kelebihan dan karakteristik tersendiri. 
+              Hasil ini dapat membantu Anda memahami diri sendiri dengan lebih baik dan 
+              mengoptimalkan potensi yang Anda miliki dalam berbagai aspek kehidupan.
+            </p>
+          </CardContent>
+        </Card>
+
+        <div className="text-center">
+          <Button 
+            onClick={onRestart}
+            size="lg"
+            className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-full"
+            data-testid="restart-assessment-btn"
+          >
+            Ambil Asesmen Lagi
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Main App Component
 function App() {
+  const [currentView, setCurrentView] = useState('landing'); // 'landing', 'assessment', 'results'
+  const [assessmentResult, setAssessmentResult] = useState(null);
+
+  const handleStartAssessment = () => {
+    setCurrentView('assessment');
+  };
+
+  const handleAssessmentComplete = (result) => {
+    setAssessmentResult(result);
+    setCurrentView('results');
+  };
+
+  const handleRestart = () => {
+    setCurrentView('landing');
+    setAssessmentResult(null);
+  };
+
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={
+            <>
+              {currentView === 'landing' && <LandingPage onStartAssessment={handleStartAssessment} />}
+              {currentView === 'assessment' && <Assessment onComplete={handleAssessmentComplete} />}
+              {currentView === 'results' && <Results result={assessmentResult} onRestart={handleRestart} />}
+            </>
+          } />
         </Routes>
       </BrowserRouter>
     </div>
