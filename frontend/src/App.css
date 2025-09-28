@@ -158,6 +158,11 @@ input:focus {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.dark .glass {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 /* Typography improvements */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
@@ -173,15 +178,38 @@ p {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* Smooth color transitions */
-.text-slate-800 {
-  color: #1e293b;
+.dark .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
 }
 
-.text-slate-600 {
-  color: #475569;
+/* Progress bar dark mode */
+.dark [data-progress-root] {
+  background-color: #374151;
 }
 
-.text-slate-700 {
-  color: #334155;
+/* Input dark mode styles */
+.dark input {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.dark input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 1px #0f766e;
+}
+
+/* Button dark mode */
+.dark button[variant="outline"] {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
