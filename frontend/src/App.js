@@ -347,16 +347,19 @@ const Assessment = ({ onComplete }) => {
               <Button
                 key={key}
                 variant="outline"
-                className={`w-full text-left p-3 md:p-4 h-auto justify-start transition-all duration-200 ${
+                className={`w-full text-left p-3 md:p-4 h-auto min-h-[3rem] md:min-h-[3.5rem] justify-start transition-all duration-200 ${
                   selectedOption === key 
                     ? 'bg-teal-100 dark:bg-teal-900/50 border-teal-400 dark:border-teal-500'
                     : 'bg-white dark:bg-slate-700 hover:bg-teal-50 dark:hover:bg-slate-600 border-slate-200 dark:border-slate-600 hover:border-teal-300 dark:hover:border-teal-400'
                 }`}
                 onClick={() => handleAnswerSelect(key)}
                 data-testid={`option-${key}`}
+                style={{ whiteSpace: 'normal', wordWrap: 'break-word' }}
               >
-                <span className="font-semibold text-teal-600 dark:text-teal-400 mr-2 md:mr-3 min-w-[1.5rem]">{key}.</span>
-                <span className="text-slate-700 dark:text-slate-200 text-sm md:text-base leading-relaxed">{value}</span>
+                <div className="flex items-start w-full">
+                  <span className="font-semibold text-teal-600 dark:text-teal-400 mr-2 md:mr-3 min-w-[1.5rem] flex-shrink-0">{key}.</span>
+                  <span className="text-slate-700 dark:text-slate-200 text-sm md:text-base leading-relaxed flex-1 text-left whitespace-normal">{value}</span>
+                </div>
               </Button>
             ))}
           </CardContent>
