@@ -206,10 +206,30 @@ p {
   color: #f9fafb;
 }
 
+/* Button text wrapping for mobile */
+button[data-testid^="option-"] {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  text-align: left !important;
+}
+
+button[data-testid^="option-"] span:last-child {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto !important;
+}
+
 /* Responsive improvements */
 @media (max-width: 768px) {
   .container {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+  
+  /* Ensure proper button height on mobile */
+  button[data-testid^="option-"] {
+    min-height: 3rem !important;
+    height: auto !important;
   }
 }
