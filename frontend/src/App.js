@@ -195,6 +195,7 @@ const Assessment = ({ onComplete }) => {
   const [name, setName] = useState('');
   const [showNameInput, setShowNameInput] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [selectedOption, setSelectedOption] = useState('');
 
   React.useEffect(() => {
     fetchQuestions();
