@@ -414,6 +414,46 @@ const Results = ({ result, onRestart }) => {
     return 'Sangat Rendah';
   };
 
+  const getOverallPersonality = () => {
+    const dominantTrait = traits.reduce((max, trait) => 
+      trait.value > max.value ? trait : max
+    );
+    
+    const averageScore = Math.round(traits.reduce((sum, trait) => sum + trait.value, 0) / traits.length);
+    
+    let personalityType = "";
+    let description = "";
+    
+    if (result.extraversion > 60 && result.agreeableness > 60) {
+      personalityType = "Pemimpin Sosial";
+      description = "Anda memiliki kecenderungan untuk memimpin dalam situasi sosial dengan pendekatan yang ramah dan kooperatif.";
+    } else if (result.conscientiousness > 70 && result.neuroticism < 40) {
+      personalityType = "Pelaksana Handal";
+      description = "Anda adalah orang yang dapat diandalkan, terorganisir, dan tenang dalam menghadapi tantangan.";
+    } else if (result.openness > 70) {
+      personalityType = "Inovator Kreatif";
+      description = "Anda memiliki pikiran yang terbuka dan kreatif, selalu mencari pengalaman dan ide-ide baru.";
+    } else if (result.agreeableness > 70 && result.neuroticism < 50) {
+      personalityType = "Pendamai Bijak";
+      description = "Anda cenderung mengutamakan harmoni dalam hubungan dan memiliki empati yang tinggi.";
+    } else if (result.conscientiousness > 60 && result.openness > 60) {
+      personalityType = "Pembelajar Sistematis";
+      description = "Anda menggabungkan keterbukaan pada hal baru dengan pendekatan yang terstruktur dan terorganisir.";
+    } else {
+      personalityType = "Kepribadian Seimbang";
+      description = "Anda memiliki keseimbangan yang baik di berbagai aspek kepribadian, dapat beradaptasi dengan berbagai situasi.";
+    }
+
+    return {
+      type: personalityType,
+      description,
+      dominantTrait: dominantTrait.shortName,
+      averageScore
+    };
+  };
+
+  const personality = getOverallPersonality();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-4">
       <div className="container mx-auto max-w-4xl pt-8">
